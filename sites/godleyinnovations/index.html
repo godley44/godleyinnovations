@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godley Innovations Group — godleyinnovations.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --n: #011634;
+  --g: #CF9946;
+  --cream: #f7f4ee;
+  --ink: #011634;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Montserrat, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.6;
+}
+.draft {
+  background: var(--g);
+  color: var(--n);
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--n);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+nav img { height: 44px; width: auto; display: block; }
+nav .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+nav a:hover { color: var(--g); }
+section {
+  padding: 80px 5%;
+  scroll-margin-top: 70px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+section.full-bleed {
+  max-width: none;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(26px, 4vw, 32px);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+h2:after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: var(--g);
+  margin-top: 10px;
+}
+h3 {
+  font-size: 18px;
+  margin: 14px 0 8px;
+  font-weight: 700;
+}
+p { margin: 0 0 14px; }
+#home {
+  background: var(--n);
+  color: #fff;
+  text-align: center;
+  padding: 48px 5% 88px;
+  max-width: none;
+}
+#home .banner {
+  max-width: 100%;
+  width: 900px;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto 28px;
+  display: block;
+}
+#home .subhead {
+  color: var(--g);
+  font-size: clamp(16px, 2.5vw, 20px);
+  max-width: 720px;
+  margin: 0 auto 28px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.btn, button {
+  background: var(--g);
+  color: var(--n);
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.btn:hover, button:hover { filter: brightness(1.05); }
+.btn-secondary {
+  background: transparent;
+  color: #fff;
+  border: 2px solid var(--g);
+}
+.btn-secondary:hover {
+  background: var(--g);
+  color: var(--n);
+  filter: none;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--n);
+  border: 2px solid var(--n);
+  margin-top: 8px;
+}
+.btn-outline:hover {
+  background: var(--n);
+  color: #fff;
+  filter: none;
+}
+.btn-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.card .btn, .card button, .card .btn-outline {
+  margin-top: auto;
+  align-self: flex-start;
+}
+.card .cta-stack {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+}
+#about p { max-width: 720px; }
+#about strong { font-weight: 700; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(1, 22, 52, 0.08);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(1, 22, 52, 0.06);
+}
+.card img, .ph {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.card img.logo {
+  width: clamp(96px, 24vw, 120px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  object-fit: contain;
+  margin: 0 0 12px;
+}
+.card .ph.logo {
+  width: clamp(96px, 24vw, 120px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  margin: 0 0 12px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+}
+.ph {
+  background: var(--n);
+  color: var(--g);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(16px, 2.2vw, 22px);
+  text-align: center;
+  padding: 16px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+.card p {
+  flex: 1;
+  font-size: 14.5px;
+  color: #1a2a44;
+  margin-bottom: 16px;
+}
+.card .status {
+  font-size: 12px;
+  color: #5a6a80;
+  font-weight: 600;
+  margin: -4px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+  margin-top: 20px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+input, select, textarea {
+  padding: 12px 14px;
+  border: 1px solid #c8c4bc;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  color: var(--n);
+}
+textarea { min-height: 120px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--g);
+  outline-offset: 1px;
+  border-color: var(--g);
+}
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 22, 52, 0.85);
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#modal.on { display: flex; }
+#modal .box {
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+#modal .box h3 { margin-top: 0; }
+#modal .hint {
+  font-size: 12px;
+  color: #5a6a80;
+  margin: 12px 0 0;
+}
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-cancel {
+  background: #e8e4dc;
+  color: var(--n);
+}
+.thank-you {
+  padding: 8px 0;
+}
+.thank-you b { color: var(--n); }
+footer {
+  background: var(--n);
+  color: #fff;
+  text-align: center;
+  padding: 28px 5%;
+  font-size: 14px;
+}
+footer .domain { color: var(--g); font-weight: 600; }
+footer .social { margin-top: 8px; }
+footer .social a { color: var(--g); font-weight: 600; text-decoration: none; }
+footer .note { opacity: 0.75; font-size: 12px; margin-top: 8px; }
+@media (max-width: 640px) {
+  nav { justify-content: center; }
+  nav a { margin: 0 8px; font-size: 11px; }
+  section { padding: 56px 5%; }
+  #home { padding: 36px 5% 64px; }
+  .cta-row { flex-direction: column; }
+  .cta-row .btn { width: 100%; max-width: 280px; }
+}
+
+/* additions for 2026-10 revision */
+#home .subline {
+  color: #fff;
+  font-size: clamp(16px, 2.3vw, 19px);
+  font-weight: 700;
+  max-width: 720px;
+  margin: 0 auto 12px;
+}
+#home .rule {
+  width: 70px;
+  height: 4px;
+  background: var(--g);
+  border: 0;
+  margin: 0 auto 20px;
+}
+#home .lead {
+  color: #dfe5ee;
+  max-width: 720px;
+  margin: 0 auto 28px;
+  font-size: 16px;
+}
+#home .small { font-size: 13px; color: #c9d2df; margin: 16px 0 0; }
+.intro { max-width: 760px; }
+.soon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #5a6a80;
+  cursor: default;
+}
+.pill {
+  display: inline-block;
+  background: #e8e4dc;
+  color: #5a6a80;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.card .status { flex: 0; }
+.card .fine { font-size: 12.5px; color: #5a6a80; flex: 0; margin: -6px 0 14px; }
+.band {
+  background: var(--n);
+  color: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.band p { margin: 0; max-width: 640px; font-weight: 600; }
+.subhead-h { margin-top: 44px; }
+.form-note { font-size: 13px; color: #5a6a80; margin-top: 12px; }
+nav .nav-cta { margin-left: 18px; padding: 8px 16px; font-size: 13px; color: var(--n); }
+nav .nav-cta:hover { color: var(--n); }
+footer .social a + a { margin-left: 16px; }
+@media (max-width: 640px) {
+  nav .nav-cta { margin: 6px 8px 0; }
+  .band { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" style="margin:0" aria-label="Godley Innovations Group home">
+    <img src="assets/gig-icon-official.png" alt="Godley Innovations Group">
+  </a>
+  <div class="links">
+    <a href="#built">What we built</a>
+    <a href="#offer">What we offer</a>
+    <a href="#waitlist">Get on the list</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="btn nav-cta" href="https://gigstacks.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+  </div>
+</nav>
+
+<section id="home" class="full-bleed">
+  <img class="banner" src="assets/gig-banner-official.png" alt="Godley Innovations Group">
+  <h1>Godley Innovations Group</h1>
+  <p class="subhead">We educate and apply AI across an assortment of projects to show businesses how to make profit using AI.</p>
+  <hr class="rule">
+  <p class="subline">We put AI to work on real projects, and show you exactly how.</p>
+  <p class="lead">Godley Innovations Group builds real things with AI: a newsletter, a product brand, a marketing service, a trading-education community, and more. Then we write down every step, so you can use the same systems in your own work.</p>
+  <div class="cta-row">
+    <a class="btn" href="https://gigstacks.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to GIG Stacks</a>
+    <a class="btn btn-secondary" href="#built">See what we built</a>
+  </div>
+  <p class="small">The first three articles are free.</p>
+</section>
+
+<section id="built">
+  <h2>What we built with AI</h2>
+  <p class="intro">Every GIG project is a working case study. Here&#8217;s what we tried, what AI handled, and where people still made the calls. Each story is written up in full on Substack.</p>
+  <div class="grid">
+
+    <article class="card">
+      <img class="logo" src="assets/logos/sort-o-pop.png" alt="Sort-O-Pop! logo" width="120" height="120" loading="lazy">
+      <h3>Sort-O-Pop!</h3>
+      <p class="status">Coming soon</p>
+      <p>One jar that keeps every cable tie and strap behind your PC sorted. We&#8217;re using AI to help shape the product, the brand, and the launch plan before the first jar ships.</p>
+      <div class="cta-stack">
+        <span class="soon-link">Learn more <span class="pill">Coming soon</span></span>
+        <button type="button" onclick="openW('Sort-O-Pop!')">Join the waitlist</button>
+      </div>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logos/plumbline-social.png" alt="Plumbline Social logo" width="120" height="120" loading="lazy">
+      <h3>Plumbline Social</h3>
+      <p class="status">Coming soon</p>
+      <p>Marketing help for owner-operated home-service shops (HVAC, plumbing, roofing, electrical): posts from real jobs, missed-call text-back, and plain-English monthly reports. See how AI does the busywork so the owner can stay on the job.</p>
+      <div class="cta-stack">
+        <span class="soon-link">Learn more <span class="pill">Coming soon</span></span>
+        <button type="button" onclick="openW('Plumbline Social')">Join the waitlist</button>
+      </div>
+    </article>
+    <article class="card">
+      <div class="ph logo" role="img" aria-label="Project Lil Bull">Lil Bull</div>
+      <h3>Project Lil Bull</h3>
+      <p>Lil Bull is a trading-education community that teaches trading logic and strategy.</p>
+      <div class="cta-stack">
+        <a class="btn" href="https://chat.whatsapp.com/BnWGZ7KknK9AKTIioUBWlO?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Join on WhatsApp</a>
+      </div>
+    </article>
+
+  </div>
+  <div class="band">
+    <p>Want the full build, step by step? GIG Stacks walks through every setup so you can rebuild it yourself.</p>
+    <a class="btn" href="https://gigstacks.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+  </div>
+</section>
+
+<section id="offer">
+  <h2>What we offer</h2>
+  <p class="intro">Learn alongside us, join the community, or get on the list for what&#8217;s opening next.</p>
+  <div class="grid">
+
+    <article class="card">
+      <img class="logo" src="assets/logos/gig-stacks.png" alt="GIG Stacks logo" width="120" height="120" loading="lazy">
+      <h3>GIG Stacks newsletter (Substack)</h3>
+      <p>Step-by-step articles that show how GIG stacks AI tools for real work, one project at a time, written so you can rebuild each system yourself. The first three articles are free, and paid subscribers get the full series.</p>
+      <div class="cta-stack">
+        <a class="btn" href="https://gigstacks.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+        <a class="btn btn-outline" href="https://gigstacks.substack.com/p/the-6-am-trader-who-fired-himself" target="_blank" rel="noopener">Read Issue 1</a>
+      </div>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logos/gig-community.png" alt="GIG Stacks community logo" width="120" height="120" loading="lazy">
+      <h3>GIG Stacks community (WhatsApp, free)</h3>
+      <p>A free WhatsApp community for people learning practical AI skills for work, like clearer prompts, better context, and careful use of free chatbots. It&#8217;s not business, legal, or financial advice.</p>
+      <div class="cta-stack">
+        <a class="btn" href="https://chat.whatsapp.com/DT8Ohe5yBtZKGOyxTKOGVu" target="_blank" rel="noopener">Join on WhatsApp</a>
+      </div>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logos/gig.png" alt="Godley Innovations Group logo" width="120" height="120" loading="lazy">
+      <h3>GIG Stacks Academy</h3>
+      <p class="status">Coming soon</p>
+      <p>A course for small-business owners and office workers on using AI chatbots carefully: asking clearer questions, checking answers, and protecting private details. The curriculum is in progress. Join the waitlist and you&#8217;ll hear first when it opens.</p>
+      <div class="cta-stack">
+        <button type="button" onclick="openW('GIG Stacks Academy')">Join the Academy waitlist</button>
+      </div>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logos/sort-o-pop.png" alt="Sort-O-Pop! logo" width="120" height="120" loading="lazy">
+      <h3>Sort-O-Pop!</h3>
+      <p class="status">Coming soon</p>
+      <p>One jar that keeps every cable tie and strap behind your PC sorted. No launch date yet. Get on the list to hear first.</p>
+      <div class="cta-stack">
+        <button type="button" onclick="openW('Sort-O-Pop!')">Join the waitlist</button>
+        <span class="soon-link">Learn more <span class="pill">Coming soon</span></span>
+      </div>
+    </article>
+    <article class="card">
+      <img class="logo" src="assets/logos/plumbline-social.png" alt="Plumbline Social logo" width="120" height="120" loading="lazy">
+      <h3>Plumbline Social</h3>
+      <p class="status">Coming soon</p>
+      <p>Done-for-you social posts and missed-call text-back for home-service shops. Get on the list to hear when it opens.</p>
+      <div class="cta-stack">
+        <button type="button" onclick="openW('Plumbline Social')">Join the waitlist</button>
+        <span class="soon-link">Learn more <span class="pill">Coming soon</span></span>
+      </div>
+    </article>
+
+  </div>
+  <h3 class="subhead-h">More to read</h3>
+  <div class="grid">
+
+    <article class="card">
+      <img class="logo" src="assets/logos/the-godly-architect.png" alt="The Godly Architect logo" width="120" height="120" loading="lazy">
+      <h3>The Godly Architect</h3>
+      <p>A faith-and-work Substack about building a life and a vocation with responsibility and clarity.</p>
+      <div class="cta-stack">
+        <a class="btn" href="https://thegodlyarchitect.substack.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="waitlist">
+  <h2>Get on the list</h2>
+  <p>Leave your email or phone number and pick what you want to hear about. We&#8217;ll only use your details to tell you when that project opens or when a new GIG Stacks article is ready.</p>
+  <form id="waitlist-form" onsubmit="return thankYou(this)">
+    <label>Name
+      <input name="name" type="text" placeholder="Your name" required autocomplete="name">
+    </label>
+    <label>Email or phone
+      <input name="contact" type="text" placeholder="Email or phone" required autocomplete="email">
+    </label>
+    <label>Project
+      <select name="project" required>
+        <option value="" disabled selected>Select a project</option>
+        <option>GIG Stacks: new article alerts</option>
+        <option>GIG Stacks Academy (waitlist)</option>
+        <option>Sort-O-Pop! (coming soon)</option>
+        <option>Plumbline Social (coming soon)</option>
+      </select>
+    </label>
+    <button type="submit">Submit</button>
+  </form>
+  <p class="form-note">Unsubscribe any time. We never sell your details.</p>
+</section>
+
+<section id="about">
+  <h2>About GIG</h2>
+  <p>Godley Innovations Group (GIG) builds and runs real projects that put AI to work, then turns those builds into clear lessons for business owners and teams. Our work covers publishing, community learning, client services, and product experiments. Every project is a living case study: follow the work or join a waitlist for what&#8217;s still opening.</p>
+  <p>Our mission: Godley Innovations Group educates and applies AI across an assortment of projects to show businesses how to make profit using AI.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Questions about GIG, a waitlist, or working with us? Send a note. We read every message.</p>
+  <form id="contact-form" onsubmit="return thankYou(this)">
+    <label>Name
+      <input name="name" type="text" placeholder="Your name" required autocomplete="name">
+    </label>
+    <label>Email or phone
+      <input name="contact" type="text" placeholder="Email or phone" required autocomplete="email">
+    </label>
+    <label>Message
+      <textarea name="message" placeholder="Your message" required></textarea>
+    </label>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<footer>
+  <div>&copy; 2026 Godley Innovations Group</div>
+  <div class="domain">godleyinnovations.com</div>
+  <div class="social"><a href="https://www.linkedin.com/company/145305115/" target="_blank" rel="noopener">Follow GIG on LinkedIn</a><a href="https://gigstacks.substack.com/subscribe" target="_blank" rel="noopener">Subscribe to GIG Stacks</a></div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)closeW()">
+  <div class="box">
+    <h3 id="mt">Join the waitlist</h3>
+    <form onsubmit="return thankYou(this)">
+      <label>Name
+        <input name="name" type="text" placeholder="Your name" required autocomplete="name">
+      </label>
+      <label>Email or phone
+        <input name="contact" type="text" placeholder="Email or phone" required>
+      </label>
+      <div class="form-actions">
+        <button type="submit">Join</button>
+        <button type="button" class="btn-cancel" onclick="closeW()">Cancel</button>
+      </div>
+    </form>
+    <p class="hint">Waitlist sign-ups open soon. Nothing is sent or stored yet.</p>
+  </div>
+</div>
+
+<script>
+function openW(name) {
+  document.getElementById('mt').textContent = 'Join the ' + name + ' waitlist';
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeW() {
+  document.getElementById('modal').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function thankYou(form) {
+  form.innerHTML = '<div class="thank-you"><p><b>Thanks!</b> Waitlist sign-ups open soon, so nothing was saved yet. Check back shortly.</p></div>';
+  return false;
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeW();
+});
+</script>
+</body>
+</html>
